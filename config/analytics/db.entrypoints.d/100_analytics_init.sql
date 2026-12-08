@@ -60,6 +60,8 @@ SELECT add_retention_policy('analytics.access_logs', drop_after => INTERVAL '3 y
 --     https://docs.timescale.com/use-timescale/latest/compression/compression-policy/
 ALTER TABLE access_logs SET (
   timescaledb.compress,
-  timescaledb.compress_segmentby = 'id'
+  -- segmentby must have a low cardinality: segmenting by a per-request id leaves nothing to compress
+  timescaledb.compress_segmentby = 'app_name',
+  timescaledb.compress_orderby = 'ts DESC'
 );
 SELECT add_compression_policy('access_logs', compress_after => INTERVAL '1 day');
