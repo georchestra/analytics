@@ -1,6 +1,10 @@
 
 # Changelog
 
+## Unreleased
+
+- fixed `access_logs` compression: segmenting by the per-request `id` made compressed chunks bigger than uncompressed ones. Now segmented by `app_name`, ordered by `ts DESC`. Existing databases: see `migrations/2.1.0/README.md`
+
 ## Version 2.0.0
 
 - [Decided](https://github.com/georchestra/improvement-proposals/issues/11#issuecomment-4045295516) to start versioning at v2 (v1 referring to old analytics module)
